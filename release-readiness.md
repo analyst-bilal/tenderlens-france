@@ -39,3 +39,11 @@ The snapshot SHA-256 remains `ab6c33843cf27b38bd129082016acab171affa7e0eb1e3fb9b
 Run `./run-release.ps1` and then `./run-release.ps1 -Resume` for the frozen snapshot. Tests cover prior pilot, annual units, synthetic integration, interrupted publication and independent SQLite-to-CSV/JSON/HTML reconciliation. The committed dashboard is a generated HTML snapshot with browser screenshots. No raw bulk data, credential file or generated database is part of the PR release.
 
 Recommendation: merge after hosted checks pass and the maintainer accepts that geography is exploratory. Keep the repo private and leave software licensing for a separate explicit decision. Award-key deduplication cannot establish unique legal-contract counts and the concentration metrics do not establish economic market concentration.
+
+## Review and QA evidence
+
+- Remediation commit: d5f7a8045a0000013098c60359ede6d31050478e. [Private pull request #1](https://github.com/analyst-bilal/tenderlens-france/pull/1). The branch is updated by fast-forward only.
+- The Windows PowerShell build and validated resume both exited successfully. Independent verification checked allocation membership and totals, offer data, dashboard headlines and all four complete segment totals.
+- [Hosted validation for the remediation commit](https://github.com/analyst-bilal/tenderlens-france/actions/runs/45921087288) completed successfully, including the pilot and seven annual tests. The full-source run remains a local, reproducible step.
+- Browser review found legacy cents headers over euro-rendered values. The presentation follow-up changes these headings to EUR, without changing numerical data or the historical dashboard.
+- The release diff was allowlisted and checked for common credential patterns and local user paths. The dashboard and screenshots use public-source buyer/supplier business identifiers and aggregates. No raw bulk CSV, generated SQLite database, private user file or secret was included.

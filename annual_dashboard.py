@@ -38,7 +38,7 @@ p{line-height:1.5}meter{width:min(35vw,300px);accent-color:#0d8379}details{margi
     def table(key, title, limit=20, note=""):
         columns, rows = sections[key]
         parts.append(f"<h3>{title}</h3><p>{note}</p><table><thead><tr>")
-        parts.extend(f"<th>{escape(c.replace('_', ' '))}</th>" for c in columns)
+        parts.extend(f"<th>{escape(c.removesuffix('_cents').replace('_', ' ') + (' (EUR)' if c.endswith('_cents') else ''))}</th>" for c in columns)
         parts.append("</tr></thead><tbody>")
         for row in rows[:limit]:
             cells = []
@@ -64,7 +64,7 @@ p{line-height:1.5}meter{width:min(35vw,300px);accent-color:#0d8379}details{margi
     parts.append(f'<p>Largest share {formatted(equal["largest_share"], ".2%")} � top five {formatted(equal["top_five_share"], ".2%")} � attributed value coverage {formatted(equal["value_coverage"], ".2%")}.</p>')
     parts.append('<p>Matched equal and first-listed use the same eligible keys. Equal uses the broader cohort; sole uses only one-enterprise keys.</p>')
     for scenario, values in m["allocation"].items():
-        parts.append(f'<p>{escape(scenario.title())}: HHI {formatted(values["hhi"], ".2f")} � attributed value coverage {formatted(values["value_coverage"], ".2%")}</p>')
+        parts.append(f'<p>{escape(scenario.replace("_", " ").title())}: HHI {formatted(values["hhi"], ".2f")} � attributed value coverage {formatted(values["value_coverage"], ".2%")}</p>')
     a = m["audits"]
     parts.append(f'<p>{a["multi_cpv_groups"]:,} buyer-award combinations span multiple CPVs. '
                  f'{a["repeated_large_framework_groups"]:,} repeated large framework groupings are flagged for review.</p>')
