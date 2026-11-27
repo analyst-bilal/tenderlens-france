@@ -1,18 +1,15 @@
-# tenderlens-france
-French public procurement intelligence using Python, SQL, Power BI and competition economics to analyse supplier concentration, procurement participation and dependency risks.
+# TenderLens France
 
+French public procurement intelligence using Python, SQLite, an offline HTML dashboard, and applied competition economics. The frozen 2025 Ministry export contains **258,912 source rows**. The pipeline retains **219,072 analytical award keys** after validation and conflict review.
 
-## 2025 annual analysis
+- [English executive brief](release-executive-en.md) and [synthèse française](release-executive-fr.md)
+- [Methodology and PowerShell reproduction](annual-release-methodology.md)
+- [Offline HTML dashboard](dashboard-release.html) and [reconciled results](release-results.json)
+- [Supplier view screenshot](release-suppliers.png)
+- [Release readiness and limitations](release-readiness.md)
+- [AI-assisted portfolio materials and exercises](release-career.md)
+- [Original 25-record pilot](MVP.md) and [historical annual results](annual-results.json)
 
-TenderLens France profiles reported award value, supplier concentration, buyer dependency and offer participation across the Ministry's 2025 DECP notification cohort. The official export contains **258,912 source rows**. The analysis retains **219,072 awards** after key and consistency checks.
+![TenderLens annual dashboard in Microsoft Edge](release-dashboard.png)
 
-- [Executive report](annual-executive-report.md) and [synthèse française](annual-synthese-fr.md)
-- [Technical methodology and reproduction](annual-methodology.md)
-- [Offline dashboard](dashboard-2025.html) (download and open in a browser) and [verified results](annual-results.json)
-- [Supplier and buyer-dependency screenshot](dashboard-suppliers.png)
-- [Portfolio materials and practical exercises](annual-career.md)
-- [Original 25-record pilot](MVP.md)
-
-![TenderLens 2025 executive dashboard screenshot](dashboard-preview.png)
-
-Run the documented Python commands to regenerate the dashboard, SQLite database and CSVs from the official snapshot. The reported values include framework declarations. Supplier concentration is measured over observed procurement awards.
+Run `./run-release.ps1 -Source <official-csv>`. For a verified previous package, also pass `-Resume`. Award keys can represent lots or declarations, and reported amounts include framework amounts. Procurement concentration describes the observed awards. A [software licence proposal](software-license-proposal.md) awaits owner approval.

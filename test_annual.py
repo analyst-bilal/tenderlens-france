@@ -14,7 +14,7 @@ class AnnualTests(unittest.TestCase):
                     titulaire_id_2="12345678900002", titulaire_typeidentifiant_2="SIRET",
                     titulaire_id_3="987654321", titulaire_typeidentifiant_3="SIREN",
                     lieuexecution_code="75001", lieuexecution_typecode="Code postal",
-                    procedure="Open", idmodification="CDL")
+                    procedure="Open", idmodification="CDL", techniques="", idaccordcadre="")
 
     def test_missing_offers_supplier_rollup_and_explicit_geography(self):
         _, base, order = normalize(self.row())

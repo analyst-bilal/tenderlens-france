@@ -1,0 +1,14 @@
+name: TenderLens checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python verify.py
+      - run: python -m unittest -v test_annual test_release

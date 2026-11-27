@@ -1,0 +1,13 @@
+{
+  "year": 2025,
+  "filter": [
+    "2025-01-01",
+    "2026-01-01"
+  ],
+  "rows": 258912,
+  "bytes": 145427960,
+  "sha256": "ab6c33843cf27b38bd129082016acab171affa7e0eb1e3fb9bb826a71b2a0448",
+  "retrieved": "2026-11-27",
+  "source": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/exports/csv/?delimiter=%3B&use_labels=false&where=datenotification%20%3E%3D%20%272025-01-01%27%20and%20datenotification%20%3C%20%272026-01-01%27",
+  "license": "Licence Ouverte 2.0"
+}

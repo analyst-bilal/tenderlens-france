@@ -1,15 +1,20 @@
 from html import escape
 
 
+def formatted(value, spec):
+    return "Unavailable" if value is None else format(value, spec)
+
+
 def render(m, quality, sections):
     equal = m["allocation"]["equal"]
     cards = [
-        ("Analysed awards", f'{m["awards"]:,}'),
-        ("Reported award value", f'€{m["award_cents"]/1e11:,.2f}bn'),
+        ("Analytical award keys", f'{m["awards"]:,}'),
+        ("Reported award value", "Unavailable" if m["award_cents"] is None else f'?{m["award_cents"]/1e11:,.2f}bn'),
+        ("Buyers", f'{m["buyers"]:,}'),
         ("Supplier enterprises", f'{m["suppliers"]:,}'),
-        ("HHI · equal allocation", f'{equal["hhi"]:,.2f}'),
-        ("Single-offer rate", f'{m["single_offer_rate"]:.1%}'),
-        ("Offer reporting coverage", f'{m["offer_reporting_rate"]:.1%}'),
+        ("HHI � equal allocation", f'{formatted(equal["hhi"], ",.2f")}'),
+        ("Single-offer rate", f'{formatted(m["single_offer_rate"], ".1%")}'),
+        ("Offer reporting coverage", f'{formatted(m["offer_reporting_rate"], ".1%")}'),
     ]
     parts = ["""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,10 +29,11 @@ article strong{display:block;font-size:1.65rem;color:#0a5558}section{margin:18px
 h2{margin-top:0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:8px;border-bottom:1px solid #e2ebef}th{background:#f1f7f8}
 p{line-height:1.5}meter{width:min(35vw,300px);accent-color:#0d8379}details{margin:12px 0}
-</style><header><h1>TenderLens France</h1><p>French public procurement awards · 2025 notification cohort · Ministry DECP valid-records export</p>
+</style><header><h1>TenderLens France</h1><p>French public procurement awards � 2025 notification cohort � Ministry DECP valid-records export</p>
 <nav><a href="#monthly">Monthly</a><a href="#supplier">Suppliers</a><a href="#participation">Participation</a><a href="#category">Categories</a><a href="#geography">Geography</a><a href="#quality">Data quality</a></nav></header><main><div class="cards">"""]
     parts.extend(f"<article>{escape(label)}<strong>{value}</strong></article>" for label, value in cards)
     parts.append("</div>")
+    parts.append(f'<p>{quality["source_rows"]:,} source rows � {quality["conflicting_keys_excluded"]:,} conflicting keys excluded � {quality["invalid_key"]:,} invalid-key rows.</p>')
 
     def table(key, title, limit=20, note=""):
         columns, rows = sections[key]
@@ -38,9 +44,9 @@ p{line-height:1.5}meter{width:min(35vw,300px);accent-color:#0d8379}details{margi
             cells = []
             for col, value in zip(columns, row):
                 if value is None:
-                    value = "—"
+                    value = "-"
                 elif col.endswith("cents"):
-                    value = f"€{value/100:,.2f}"
+                    value = f"?{value/100:,.2f}"
                 else:
                     value = str(value)
                 cells.append(f"<td>{escape(value)}</td>")
@@ -49,28 +55,37 @@ p{line-height:1.5}meter{width:min(35vw,300px);accent-color:#0d8379}details{margi
 
     parts.append('<section id="monthly"><h2>Monthly purchasing</h2>')
     monthly = sorted(sections["month"][1])
-    high = max(r[2] for r in monthly)
+    high = max((r[2] or 0 for r in monthly), default=0) or 1
     for label, _, amount, *_ in monthly:
-        parts.append(f'<div><b>{label}</b> <meter max="{high}" value="{amount}"></meter> €{amount/1e11:,.2f}bn</div>')
+        if amount is None:
+            continue
+        parts.append(f'<div><b>{label}</b> <meter max="{high}" value="{amount}"></meter> ?{amount/1e11:,.2f}bn</div>')
     parts.append('</section><section id="supplier"><h2>Supplier concentration and dependency</h2>')
-    parts.append(f'<p>Largest share {equal["largest_share"]:.2%} · top five {equal["top_five_share"]:.2%} · attributed value coverage {equal["value_coverage"]:.2%}.</p>')
+    parts.append(f'<p>Largest share {formatted(equal["largest_share"], ".2%")} � top five {formatted(equal["top_five_share"], ".2%")} � attributed value coverage {formatted(equal["value_coverage"], ".2%")}.</p>')
+    parts.append('<p>Matched equal and first-listed use the same eligible keys. Equal uses the broader cohort; sole uses only one-enterprise keys.</p>')
     for scenario, values in m["allocation"].items():
-        parts.append(f'<p>{escape(scenario.title())}: HHI {values["hhi"]:.2f} · attributed value coverage {values["value_coverage"]:.2%}</p>')
+        parts.append(f'<p>{escape(scenario.title())}: HHI {formatted(values["hhi"], ".2f")} � attributed value coverage {formatted(values["value_coverage"], ".2%")}</p>')
+    a = m["audits"]
+    parts.append(f'<p>{a["multi_cpv_groups"]:,} buyer-award combinations span multiple CPVs. '
+                 f'{a["repeated_large_framework_groups"]:,} repeated large framework groupings are flagged for review.</p>')
+    parts.append(f'<p>Excluding framework-linked keys: {a["excluding_framework_keys"]:,} keys; '
+                 f'HHI {formatted(a["excluding_framework_hhi"], ".2f")}.</p>')
     table("supplier" + "s", "Top 10 suppliers by attributed value", 10)
     table("buyer_dependency", "Top 15 buyers by reported award value", 15,
-          "Leading supplier share is calculated against each buyer’s attributed value.")
+          "Leading supplier share is calculated against each buyer's attributed value.")
     parts.append('</section><section id="participation"><h2>Participation</h2>')
-    parts.append(f'<p>Median {m["median_offers"]:g} offers · mean {m["mean_offers"]:.2f} · {m["offers_at_least_100"]:,} awards with at least 100 reported offers.</p>')
+    parts.append(f'<p>Median {formatted(m["median_offers"], "g")} offers � mean {formatted(m["mean_offers"], ".2f")} � {m["offers_at_least_100"]:,} awards with at least 100 reported offers.</p>')
+    parts.append(f'<p>Mean below 100: {formatted(m["mean_offers_below_100"], ".2f")}. This sensitivity check excludes unusually high declared counts from the mean only.</p>')
     table("procedure", "Reported offers by procurement procedure", 30, "Single-offer rates use awards with positive reported offer counts.")
     parts.append('</section><section id="category"><h2>Procurement categories</h2>')
     table("category", "Top 15 CPV divisions by value", 15)
     table("cpv", "Top 15 detailed CPV codes by value", 15)
     parts.append('</section><section id="geography"><h2>Execution geography</h2>')
-    table("department", "Top 15 explicitly coded execution departments", 15,
-          f'{m["explicit_departments"]:,} awards carry a usable explicit department code. Other geography is omitted from this view.')
+    table("department", "Top 15 source-declared department code groups", 15,
+          f'{m["explicit_departments"]:,} awards carry a source-declared explicit department code. Padded and nonstandard strings are exploratory and remain separate.')
     parts.append('</section><section id="quality"><h2>Data quality and methodology</h2><ul>')
     parts.extend(f"<li>{escape(label.replace('_',' '))}: {count:,}</li>" for label, count in sorted(quality.items()))
     parts.append("""</ul><p>Uses consistent base award fields. Modification amounts are excluded. Allocation methods are analytical assumptions.
 Reported award values can include framework amounts. Procurement shares describe observed awards and have no economically defined market denominator.
-Source: French Ministry of the Economy / DAJ–OECP, Licence Ouverte 2.0.</p></section></main></html>""")
+Source: French Ministry of the Economy / DAJ-OECP, Licence Ouverte 2.0.</p></section></main></html>""")
     return "".join(parts)

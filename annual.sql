@@ -10,7 +10,7 @@ CREATE TABLE annual_suppliers (
     FOREIGN KEY (buyer, award, cpv) REFERENCES annual_awards
 );
 CREATE TABLE allocation (
-    scenario TEXT NOT NULL CHECK(scenario IN ('equal','first','sole')),
+    scenario TEXT NOT NULL CHECK(scenario IN ('equal','matched_equal','first','sole')),
     buyer TEXT NOT NULL, award TEXT NOT NULL, cpv TEXT NOT NULL, supplier TEXT NOT NULL,
     cents INTEGER NOT NULL CHECK(cents >= 0),
     PRIMARY KEY (scenario, buyer, award, cpv, supplier),
