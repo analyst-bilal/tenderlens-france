@@ -1,0 +1,56 @@
+{
+  "overview": {
+    "awards": 219072,
+    "buyers": 14603,
+    "suppliers": 56791,
+    "award_cents": 38247467278973,
+    "valid_amounts": 219072,
+    "reported_offers": 188619,
+    "single_offers": 47350,
+    "mean_offers": 12.993648571989036,
+    "explicit_departments": 81957,
+    "median_offers": 3,
+    "offer_reporting_rate": 0.8609909070990359,
+    "single_offer_rate": 0.2510351555251592,
+    "offers_at_least_100": 1057,
+    "mean_offers_below_100": 6.087640353589746,
+    "sha256": "ab6c33843cf27b38bd129082016acab171affa7e0eb1e3fb9bb826a71b2a0448",
+    "allocation": {
+      "equal": {
+        "attributed_cents": 38078090204461,
+        "largest_share": 0.04553605661430635,
+        "top_five_share": 0.10957589085686818,
+        "hhi": 49.85916978616285,
+        "value_coverage": 0.9955715479595921
+      },
+      "first": {
+        "attributed_cents": 38078090204461,
+        "largest_share": 0.04424377541690966,
+        "top_five_share": 0.1139842483995302,
+        "hhi": 52.68145922174593,
+        "value_coverage": 0.9955715479595921
+      },
+      "sole": {
+        "attributed_cents": 31976119900986,
+        "largest_share": 0.052670934951650164,
+        "top_five_share": 0.12167974387777498,
+        "hhi": 59.82029030634525,
+        "value_coverage": 0.8360323486979032
+      }
+    }
+  },
+  "quality": {
+    "source_rows": 258912,
+    "rows_with_modification": 47814,
+    "rows_without_valid_amount": 0,
+    "rows_without_positive_offers": 32386,
+    "rows_with_multiple_identified_enterprises": 16597,
+    "rows_with_unsupported_supplier": 736,
+    "invalid_key": 1214,
+    "repeated_analytical_rows": 191,
+    "distinct_valid_keys": 228403,
+    "conflicting_keys_excluded": 9331,
+    "awards_with_multiple_identified_enterprises": 14440,
+    "awards_with_unsupported_supplier": 672
+  }
+}
