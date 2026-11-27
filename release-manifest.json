@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "snapshot": {
+    "year": 2025,
+    "filter": [
+      "2025-01-01",
+      "2026-01-01"
+    ],
+    "rows": 258912,
+    "bytes": 145427960,
+    "sha256": "ab6c33843cf27b38bd129082016acab171affa7e0eb1e3fb9bb826a71b2a0448",
+    "retrieved": "2026-11-27",
+    "source": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/exports/csv/?delimiter=%3B&use_labels=false&where=datenotification%20%3E%3D%20%272025-01-01%27%20and%20datenotification%20%3C%20%272026-01-01%27",
+    "license": "Licence Ouverte 2.0"
+  },
+  "files": {
+    "annual.sqlite": {
+      "bytes": 184971264,
+      "sha256": "d7480884274eef15775b9fb48895c7a0d74a6ec28b2d2713facf0a362d1c5d74"
+    },
+    "buyer_cpv.csv": {
+      "bytes": 10366377,
+      "sha256": "ae319903b1fdcba03cf8330bca5daef0e75d6f1ba1e56fec1372ccc64f7851dd"
+    },
+    "buyer_dependency.csv": {
+      "bytes": 862040,
+      "sha256": "9904a7877525eb5c1f139038a5b76796e19abed29f45354cf91bac46e695e35b"
+    },
+    "category.csv": {
+      "bytes": 2228,
+      "sha256": "5100e8a1154f877af834ba304d520d826487a7a20116dd66aec357414b84f49f"
+    },
+    "conflict_categories.csv": {
+      "bytes": 1509,
+      "sha256": "b8f8cdd1fb166b27e9e7aa0a41c778315d798d230662d14e3ace043866927e8b"
+    },
+    "conflicts.csv": {
+      "bytes": 700355,
+      "sha256": "404d1f86d391e7adfd54e080eaa8f7043387b86376f9fce8572845f9ed8e0bd7"
+    },
+    "cpv.csv": {
+      "bytes": 206513,
+      "sha256": "92703092bb89311ea6807daa64718180bfee8c074cf6749e96a05e8581866ce9"
+    },
+    "dashboard.html": {
+      "bytes": 16737,
+      "sha256": "8bc17a3b47dfda861c15f027ef07b95a68e6ac9084d19fa1c9b2f989e40fb9f3"
+    },
+    "department.csv": {
+      "bytes": 5593,
+      "sha256": "2649f31d76ee3bb3cfa40abb016067747b7e36a5aef02d03b838820339930ea1"
+    },
+    "high_offers.csv": {
+      "bytes": 100109,
+      "sha256": "74ba6308ec4bfb2a5a2a8bf8eeeac9ae74f48b99010c0693e7deb03cd167ac51"
+    },
+    "month.csv": {
+      "bytes": 784,
+      "sha256": "1b0b10d36d60bcdecc20ce84c7d33ac5cbcfe6050208ca0165f8970731b893f2"
+    },
+    "multi_cpv.csv": {
+      "bytes": 130763,
+      "sha256": "fd79ec305cce0ce594bf29a126ad2039b1ea586efaa0bbf9a431f6ec1bd25f53"
+    },
+    "procedure.csv": {
+      "bytes": 570,
+      "sha256": "88679c016a295c89c566a5db326f7451d1cdc7d00bbc7490072f41ed09f1120a"
+    },
+    "rejections.csv": {
+      "bytes": 23783,
+      "sha256": "c75809aff25ad8f2bcec27c40d13d87a086e633b98706090b16c0444bba98237"
+    },
+    "repeated_frameworks.csv": {
+      "bytes": 2024,
+      "sha256": "0ecde0d9c91577d8c961ca847415de2c97239e446df60197306fb52130731012"
+    },
+    "results.json": {
+      "bytes": 2729,
+      "sha256": "914e5c12db12d524be7d575f0afda6acc875316dc8bf2db091ddafee892491a6"
+    },
+    "suppliers.csv": {
+      "bytes": 1248929,
+      "sha256": "759333ccef1c8bbbeac1e5290c4059a50b2aca1a6712767da42bca0b9e1a15ce"
+    }
+  }
+}
