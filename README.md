@@ -12,4 +12,4 @@ French public procurement intelligence using Python, SQLite, an offline HTML das
 
 ![TenderLens annual dashboard in Microsoft Edge](release-dashboard.png)
 
-Run `./run-release.ps1 -Source <official-csv>`. For a verified previous package, also pass `-Resume`. Award keys can represent lots or declarations, and reported amounts include framework amounts. Procurement concentration describes the observed awards. A [software licence proposal](software-license-proposal.md) awaits owner approval.
+Run `./run-release.ps1 -Source <official-csv>`. For a verified previous package, also pass `-Resume`. Award keys can represent lots or declarations, and reported amounts include framework amounts. Procurement concentration describes the observed awards. Original project software is licensed under the [MIT License](LICENSE). Official DECP data remains separately governed by Open Licence 2.0.
