@@ -35,3 +35,7 @@ Use Python 3.13 by full path if the Windows Store alias shadows it. If a later s
 - Award value is a sum of reported base amounts, including framework values where published. It is neither cash expenditure nor independently verified realized purchases. Multiple distinct award IDs can report a common programme ceiling. July includes multiple €2.4bn training framework declarations sharing a buyer and programme, which should be reviewed before interpreting a spending spike.
 - The three highest offer counts (744,168, 280,000 and 70,000) equal the respective numeric award amounts in euros. This is consistent with possible source field errors and remains unverified. There are 1,057 retained records with ≥100 offers. The untrimmed mean is 12.99 and the mean below 100 is 6.09. The median is 3.
 - CPV, month and procurement procedure are descriptive splits. Programme scope, procedure choice, reporting differences and award-value outliers affect comparisons. DECP records observed awards and reported counts. It does not define product or geographic markets, identify losing bidders, or establish anticompetitive conduct.
+
+### Geographic code review
+
+The geographic export groups source-declared department code strings. It is not a validated department register. The 128 groups include padded and nonstandard codes (for example `006` and `06`). They are left separate to preserve source traceability. Treat the geographic view as exploratory until those codes are normalized against an official reference. The annual headline KPIs use the full retained award cohort.
